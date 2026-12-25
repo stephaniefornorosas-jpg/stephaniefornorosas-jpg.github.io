@@ -7,7 +7,7 @@
 :root{
   --ink:#111; --dim:#595959; --hair:#d0d0d0; --soft:#f6f6f6; --paper:#fff;
   --font:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  --t:13px; --t2:12px; --marca:18px;
+  --t:13px; --t2:12px; --marca:14px;
   --hilo:1px solid var(--hair);
   --aire:12svh; --cierre:8svh; --col:4rem;
 }
