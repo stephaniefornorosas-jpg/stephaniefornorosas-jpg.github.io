@@ -133,7 +133,7 @@ const AGENDA = [
       if (!g || g.k !== k){ g = {k, rotulo: MES[+k.slice(5)-1] + ' ' + k.slice(0,4), its: []}; grupos.push(g); }
       g.its.push(it);
     });
-    const v = lista.filter(it => it.venc); if (v.length) grupos.push({k:'v', rotulo:'vencidas', its:v, venc:true});
+    const v = lista.filter(it => it.venc); /* 25-12: las vencidas ya no se muestran; solo lo que viene */
     grupos.forEach(g => {
       const s = el('section', 'mes' + (g.venc ? ' venc' : '')); s.appendChild(el('h2', '', g.rotulo));
       const ul = el('ul');
