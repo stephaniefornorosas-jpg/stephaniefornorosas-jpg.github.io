@@ -43,8 +43,54 @@
   .ig svg{display:block} .ig svg *{fill:none; stroke:var(--ink); stroke-width:1.4} .ig svg .pto{fill:var(--ink); stroke:none}
   .ig{display:inline-block; padding:.4rem; opacity:.75} .ig:hover{opacity:1; text-decoration:none}
   .pieza svg path.relleno{fill:var(--ink); stroke:var(--ink); stroke-width:1.2; stroke-linejoin:round}
+
+  /* 25-12: maquetas de Sketchfab que se giran ahí mismo, al final de la página */
+  html,body{overflow-x:hidden}
+  .maquetas{display:flex; flex-direction:column; width:100%}
+  .banda.osc{padding:10px 0}  /* franja delgada, casi del alto de las maquetas; la página termina aquí */
+  .banda{position:relative; isolation:isolate; display:flex; gap:48px; justify-content:center; flex-wrap:wrap; padding:30px 0}
+  .banda::before{content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); z-index:-1}
+  .banda.osc::before{background:#282C3D}  /* entre el interior del CPC (#252A3A) y el fondo de la guerrera (#2E3346) */
+  .banda.clara::before{background:#F2F2F2}
+  .maquetas iframe{width:150px; height:150px; border:0; display:block}
+  @media (max-width:600px){ .maquetas iframe{width:46vw; height:46vw} }
+
+  /* ===== TINTA (pedido 25-12) =====
+     El negro del texto pasa a #2E3346, el azul de la franja final: texto 12,5:1 sobre blanco (antes #111, 18,9:1);
+     gris de apoyo #595959 -> #5B6075 (6,2:1; antes 7,0:1); hilo #d0d0d0 -> #D1D4DD (mismo valor, un punto frío);
+     «arquitectura · BIM» #8a8a8a -> #878CA0 (3,3:1; ya estaba bajo 4,5:1 antes, 3,5:1). */
+  :root{--ink:#2E3346; --dim:#5B6075; --hair:#D1D4DD}
+  main > p.dim{color:#878CA0}
+  /* ===== VARIANTE A · ESTUCHE ===== (idea de la usuaria, 25-12)
+     Dos filetes de 4 px (3 px en celular) en #2E3346 a lo largo de TODA la página, pegados a los bordes de la ventana.
+     Las franjas de maquetas quedan EXACTAMENTE como estaban: en la azul los filetes se funden con el fondo (mismo color),
+     así la página baja por los lados hasta la franja final y se cierra en ella. En la gris #F2F2F2 se ven como dos hilos oscuros. */
+  body{position:relative}
+  body::before,body::after{content:""; position:absolute; top:0; bottom:0; width:12px; background:#2C3658; z-index:5; pointer-events:none}
+  body::before{left:0} body::after{right:0}
+  @media (max-width:600px){ body::before,body::after{width:6px} }
+    /* ===== MANCHA (receta R2 de la guía gráfica, pedido 25-12) =====
+     UN solo detalle con color: «arquitectura · BIM». Dos manchas sueltas hechas a mano, superpuestas, de borde blando (desenfoque 1,3 u de 200):
+     celeste #4A90D9 al 25 % (sobre blanco da #D2E3F6) y lila #8B6FC4 al 30 % (da #DCD4ED), fusión Multiplicar (donde se cruzan se oscurecen, la letra no se tapa).
+     Formas irregulares, desplazadas entre sí, ninguna sigue el borde del texto. El texto pasa a la tinta #2E3346 (8,7:1 sobre el lila).
+     Es un módulo suelto: quitar el <svg class="mn"> y la clase .mancha del span lo deja como estaba. */
+  .mancha{position:relative; isolation:isolate; color:var(--ink)}
+  .mancha .mn{position:absolute; z-index:-1; left:50%; top:50%; width:calc(100% + 2.7em); height:3em; transform:translate(-50%,-50%); overflow:visible; mix-blend-mode:multiply; pointer-events:none}
+
+  /* F · todas las letras en el azul casi negro */
+  :root{--ink:#2E3346; --dim:#2E3346}
+  main > p.dim, .ley, .flechas, .indice .dim{color:#2E3346; opacity:.72}
+  /* arriba: un hilo mucho más delgado que une los dos filetes, y en el centro una faceta (rombo de diamante) bajo el 6.51 */
+  html{position:relative}
+  .tapa{position:absolute; left:0; right:0; top:0; height:3px; background:#2C3658; z-index:5; pointer-events:none}
+
+  /* el perfil del proyecto y su carrusel en el azul medio de los bordes */
+  .pieza svg path{stroke:#2C3658} .pieza svg path.relleno{fill:#2C3658; stroke:#2C3658}
+  .flechas a[aria-current]{color:#2C3658}
 </style></head>
 <body>
+<div class="tapa" aria-hidden="true"></div>
+
 <div class="pliego fijo">
   <header class="v">
     <h1><span class="sr">Stephanie Forno</span></h1>
@@ -68,6 +114,17 @@
     <div><span class="dim">obra pública</span><a href="registro.html">Hogar Protegido, 2023</a></div>
   </nav>
 </div>
+<div class="maquetas">
+      <div class="banda clara" aria-label="Regularizaciones">
+        <iframe class="c" title="Casa Purranque · Regularización" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" src="https://sketchfab.com/models/472118ff08594f8d9ecf8eb03aba13a7/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&ui_inspector=0&ui_settings=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0&ui_loading=0&dnt=1"></iframe>
+        <iframe class="c" title="Casa Matthei · Regularización" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" src="https://sketchfab.com/models/0e19f4a38ead43508c36906582064e83/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&ui_inspector=0&ui_settings=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0&ui_loading=0&dnt=1"></iframe>
+        <iframe class="c" title="Casa Tepual · Regularización" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" src="https://sketchfab.com/models/867c49e6740246d1a5ec2f6acb6f566e/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&ui_inspector=0&ui_settings=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0&ui_loading=0&dnt=1"></iframe>
+      </div>
+      <div class="banda osc" aria-label="Obra propia">
+        <iframe class="o" title="CPC Coihuín · Título 2020" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" src="https://sketchfab.com/models/6040450844d6419186ed9aae396ad839/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&ui_inspector=0&ui_settings=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0&ui_loading=0&dnt=1"></iframe>
+        <iframe class="o" title="Guerrera · v01" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" src="https://sketchfab.com/models/2a5670398a6042fd8bd50072c7d9e40c/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&ui_inspector=0&ui_settings=0&ui_help=0&ui_vr=0&ui_ar=0&ui_fullscreen=0&ui_annotations=0&ui_loading=0&dnt=1"></iframe>
+      </div>
+    </div>
 <script src="gestos.js?v=20261115b"></script>
 <script>
   let i=0;
